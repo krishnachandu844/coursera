@@ -68,7 +68,9 @@ export const JsonNull = runtime.JsonNull;
  */
 export const AnyNull = runtime.AnyNull;
 export const ModelName = {
-    User: 'User'
+    User: 'User',
+    Course: 'Course',
+    Purchase: 'Purchase'
 };
 /**
  * Enums
@@ -84,7 +86,22 @@ export const UserScalarFieldEnum = {
     username: 'username',
     email: 'email',
     password: 'password',
-    role: 'role'
+    role: 'role',
+    createdAt: 'createdAt'
+};
+export const CourseScalarFieldEnum = {
+    id: 'id',
+    name: 'name',
+    description: 'description',
+    imagelink: 'imagelink',
+    price: 'price',
+    createdAt: 'createdAt'
+};
+export const PurchaseScalarFieldEnum = {
+    id: 'id',
+    userId: 'userId',
+    courseId: 'courseId',
+    createdAt: 'createdAt'
 };
 export const SortOrder = {
     asc: 'asc',

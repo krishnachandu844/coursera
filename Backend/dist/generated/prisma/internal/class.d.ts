@@ -126,6 +126,28 @@ export interface PrismaClient<in LogOpts extends Prisma.LogLevel = never, in out
     get user(): Prisma.UserDelegate<ExtArgs, {
         omit: OmitOpts;
     }>;
+    /**
+     * `prisma.course`: Exposes CRUD operations for the **Course** model.
+      * Example usage:
+      * ```ts
+      * // Fetch zero or more Courses
+      * const courses = await prisma.course.findMany()
+      * ```
+      */
+    get course(): Prisma.CourseDelegate<ExtArgs, {
+        omit: OmitOpts;
+    }>;
+    /**
+     * `prisma.purchase`: Exposes CRUD operations for the **Purchase** model.
+      * Example usage:
+      * ```ts
+      * // Fetch zero or more Purchases
+      * const purchases = await prisma.purchase.findMany()
+      * ```
+      */
+    get purchase(): Prisma.PurchaseDelegate<ExtArgs, {
+        omit: OmitOpts;
+    }>;
 }
 export declare function getPrismaClientClass(): PrismaClientConstructor;
 //# sourceMappingURL=class.d.ts.map

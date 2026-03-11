@@ -26,4 +26,14 @@ export { Prisma };
  *
  */
 export type User = Prisma.UserModel;
+/**
+ * Model Course
+ *
+ */
+export type Course = Prisma.CourseModel;
+/**
+ * Model Purchase
+ *
+ */
+export type Purchase = Prisma.PurchaseModel;
 //# sourceMappingURL=client.d.ts.map

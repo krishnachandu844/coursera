@@ -23,3 +23,11 @@ export const signinSchema = z.object({
     .min(6, { message: "Password must be at least 6 characters" })
     .max(12, { message: "Password cannot exceed 12 characters" }),
 });
+
+//Course Schema
+export const courseSchema = z.object({
+  name: z.string(),
+  description: z.string(),
+  imagelink: z.string(),
+  price: z.int(),
+});
