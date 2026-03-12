@@ -6,7 +6,7 @@ const router = express.Router();
 // Adding a new Course
 router.post("/addCourse", authMiddleWare, async (req, res) => {
     const result = courseSchema.safeParse(req.body);
-    if (!result.success && !result.data) {
+    if (!result.success || !result.data) {
         console.log(result.error);
         return;
     }
@@ -32,7 +32,7 @@ router.post("/addCourse", authMiddleWare, async (req, res) => {
     }
 });
 //Get Courses
-router.get("/courses", async (req, res) => {
+router.get("/courses", authMiddleWare, async (req, res) => {
     try {
         const courses = await prisma.course.findMany({});
         if (!courses) {
@@ -42,14 +42,71 @@ router.get("/courses", async (req, res) => {
     }
     catch (error) { }
 });
-router.get("/course/:courseId", async (req, res) => {
+router.get("/course/:courseId", authMiddleWare, async (req, res) => {
     const { courseId } = req.params;
+    if (!courseId) {
+        return res.status(401).json({ message: "CourseId is not found" });
+    }
+    try {
+        const course = await prisma.course.findUnique({
+            where: {
+                id: courseId,
+            },
+        });
+        return res.status(200).json({ course });
+    }
+    catch (error) {
+        console.log(error);
+    }
 });
-router.put("/updateCourse/:courseId", async (req, res) => {
+router.put("/updateCourse/:courseId", authMiddleWare, async (req, res) => {
     const { courseId } = req.params;
+    const result = courseSchema.safeParse(req.body);
+    if (!result.success || !result.data) {
+        return res.status(401).json({ message: "Fields are Empty" });
+    }
+    if (!courseId) {
+        return res.status(401).json({ message: "CourseId is not found" });
+    }
+    try {
+        const { name, description, imagelink, price } = result.data;
+        const updatedCourse = await prisma.course.update({
+            where: {
+                id: courseId,
+            },
+            data: {
+                name,
+                description,
+                imagelink,
+                price,
+            },
+        });
+        return res
+            .status(201)
+            .json({ message: "Course Updated Successfully", updatedCourse });
+    }
+    catch (error) {
+        console.log(error);
+    }
 });
-router.delete("/deleteCourse/:courseId", async (req, res) => {
+router.delete("/deleteCourse/:courseId", authMiddleWare, async (req, res) => {
     const { courseId } = req.params;
+    if (!courseId) {
+        return res.status(401).json({ message: "CourseId is not found" });
+    }
+    try {
+        const deletedCourse = await prisma.course.delete({
+            where: {
+                id: courseId,
+            },
+        });
+        return res
+            .status(201)
+            .json({ message: "Course deleted Successfully", deletedCourse });
+    }
+    catch (error) {
+        console.log(error);
+    }
 });
 //Purchasing Course
 router.post("/purchase/:courseId", authMiddleWare, async (req, res) => {
@@ -78,7 +135,9 @@ router.post("/purchase/:courseId", authMiddleWare, async (req, res) => {
                 userId,
             },
         });
-        return res.status(201).json({ message: "Purchased Course Successfully" });
+        return res
+            .status(201)
+            .json({ message: "Purchased Course Successfully", purchasedCourse });
     }
     catch (error) {
         console.log(error);
@@ -89,7 +148,9 @@ router.get("/purchases", authMiddleWare, async (req, res) => {
     try {
         const { userId } = req;
         if (!userId) {
-            return;
+            return res.status(400).json({
+                message: "CourseId or UserId missing",
+            });
         }
         const purchasedCourses = await prisma.purchase.findMany({
             where: {
