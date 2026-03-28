@@ -517,10 +517,12 @@ export declare const UserScalarFieldEnum: {
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum];
 export declare const CourseScalarFieldEnum: {
     readonly id: "id";
-    readonly name: "name";
+    readonly title: "title";
     readonly description: "description";
     readonly imagelink: "imagelink";
+    readonly category: "category";
     readonly price: "price";
+    readonly rating: "rating";
     readonly createdAt: "createdAt";
 };
 export type CourseScalarFieldEnum = (typeof CourseScalarFieldEnum)[keyof typeof CourseScalarFieldEnum];

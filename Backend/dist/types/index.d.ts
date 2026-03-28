@@ -9,9 +9,11 @@ export declare const signinSchema: z.ZodObject<{
     password: z.ZodString;
 }, z.core.$strip>;
 export declare const courseSchema: z.ZodObject<{
-    name: z.ZodString;
+    title: z.ZodString;
+    category: z.ZodString;
     description: z.ZodString;
     imagelink: z.ZodString;
     price: z.ZodInt;
+    rating: z.ZodNumber;
 }, z.core.$strip>;
 //# sourceMappingURL=index.d.ts.map

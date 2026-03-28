@@ -11,12 +11,14 @@ router.post("/addCourse", authMiddleWare, async (req, res) => {
         return;
     }
     try {
-        const { name, description, imagelink, price } = result.data;
+        const { title, description, imagelink, price, category, rating } = result.data;
         const newCourse = await prisma.course.create({
             data: {
-                name,
+                title,
                 description,
                 imagelink,
+                category,
+                rating,
                 price,
             },
         });
@@ -42,6 +44,7 @@ router.get("/courses", authMiddleWare, async (req, res) => {
     }
     catch (error) { }
 });
+//Get Single Course
 router.get("/course/:courseId", authMiddleWare, async (req, res) => {
     const { courseId } = req.params;
     if (!courseId) {
@@ -59,6 +62,7 @@ router.get("/course/:courseId", authMiddleWare, async (req, res) => {
         console.log(error);
     }
 });
+//Updating Single Course
 router.put("/updateCourse/:courseId", authMiddleWare, async (req, res) => {
     const { courseId } = req.params;
     const result = courseSchema.safeParse(req.body);
@@ -69,16 +73,18 @@ router.put("/updateCourse/:courseId", authMiddleWare, async (req, res) => {
         return res.status(401).json({ message: "CourseId is not found" });
     }
     try {
-        const { name, description, imagelink, price } = result.data;
+        const { title, description, imagelink, price, category, rating } = result.data;
         const updatedCourse = await prisma.course.update({
             where: {
                 id: courseId,
             },
             data: {
-                name,
+                title,
                 description,
                 imagelink,
                 price,
+                category,
+                rating,
             },
         });
         return res
@@ -89,6 +95,7 @@ router.put("/updateCourse/:courseId", authMiddleWare, async (req, res) => {
         console.log(error);
     }
 });
+//Deleting single Course
 router.delete("/deleteCourse/:courseId", authMiddleWare, async (req, res) => {
     const { courseId } = req.params;
     if (!courseId) {

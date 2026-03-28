@@ -117,13 +117,9 @@ router.get("/me", authMiddleWare, async (req, res) => {
 
 // Get Users Detials
 router.get("/users", authMiddleWare, async (req, res) => {
-  const { userId } = req;
   try {
     const users = await prisma.user.findMany({
-      where: {
-        id: { not: userId! },
-      },
-      select: { username: true, email: true },
+      select: { username: true, email: true, role: true },
     });
     if (!users) {
       return res.status(401).json({ message: "Unable to get Users" });

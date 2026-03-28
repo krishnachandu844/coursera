@@ -26,8 +26,10 @@ export const signinSchema = z.object({
 
 //Course Schema
 export const courseSchema = z.object({
-  name: z.string(),
+  title: z.string(),
+  category: z.string(),
   description: z.string(),
   imagelink: z.string(),
   price: z.int(),
+  rating: z.number().min(1).max(5).multipleOf(0.5),
 });

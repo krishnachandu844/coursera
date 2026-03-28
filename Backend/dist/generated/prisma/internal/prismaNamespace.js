@@ -91,10 +91,12 @@ export const UserScalarFieldEnum = {
 };
 export const CourseScalarFieldEnum = {
     id: 'id',
-    name: 'name',
+    title: 'title',
     description: 'description',
     imagelink: 'imagelink',
+    category: 'category',
     price: 'price',
+    rating: 'rating',
     createdAt: 'createdAt'
 };
 export const PurchaseScalarFieldEnum = {

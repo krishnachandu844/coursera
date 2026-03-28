@@ -13,12 +13,15 @@ router.post("/addCourse", authMiddleWare, async (req, res) => {
     return;
   }
   try {
-    const { name, description, imagelink, price } = result.data;
+    const { title, description, imagelink, price, category, rating } =
+      result.data;
     const newCourse = await prisma.course.create({
       data: {
-        name,
+        title,
         description,
         imagelink,
+        category,
+        rating,
         price,
       },
     });
@@ -74,16 +77,19 @@ router.put("/updateCourse/:courseId", authMiddleWare, async (req, res) => {
     return res.status(401).json({ message: "CourseId is not found" });
   }
   try {
-    const { name, description, imagelink, price } = result.data;
+    const { title, description, imagelink, price, category, rating } =
+      result.data;
     const updatedCourse = await prisma.course.update({
       where: {
         id: courseId as string,
       },
       data: {
-        name,
+        title,
         description,
         imagelink,
         price,
+        category,
+        rating,
       },
     });
     return res

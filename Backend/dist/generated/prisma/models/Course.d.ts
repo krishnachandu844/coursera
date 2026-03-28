@@ -14,63 +14,79 @@ export type AggregateCourse = {
 };
 export type CourseAvgAggregateOutputType = {
     price: number | null;
+    rating: number | null;
 };
 export type CourseSumAggregateOutputType = {
     price: number | null;
+    rating: number | null;
 };
 export type CourseMinAggregateOutputType = {
     id: string | null;
-    name: string | null;
+    title: string | null;
     description: string | null;
     imagelink: string | null;
+    category: string | null;
     price: number | null;
+    rating: number | null;
     createdAt: Date | null;
 };
 export type CourseMaxAggregateOutputType = {
     id: string | null;
-    name: string | null;
+    title: string | null;
     description: string | null;
     imagelink: string | null;
+    category: string | null;
     price: number | null;
+    rating: number | null;
     createdAt: Date | null;
 };
 export type CourseCountAggregateOutputType = {
     id: number;
-    name: number;
+    title: number;
     description: number;
     imagelink: number;
+    category: number;
     price: number;
+    rating: number;
     createdAt: number;
     _all: number;
 };
 export type CourseAvgAggregateInputType = {
     price?: true;
+    rating?: true;
 };
 export type CourseSumAggregateInputType = {
     price?: true;
+    rating?: true;
 };
 export type CourseMinAggregateInputType = {
     id?: true;
-    name?: true;
+    title?: true;
     description?: true;
     imagelink?: true;
+    category?: true;
     price?: true;
+    rating?: true;
     createdAt?: true;
 };
 export type CourseMaxAggregateInputType = {
     id?: true;
-    name?: true;
+    title?: true;
     description?: true;
     imagelink?: true;
+    category?: true;
     price?: true;
+    rating?: true;
     createdAt?: true;
 };
 export type CourseCountAggregateInputType = {
     id?: true;
-    name?: true;
+    title?: true;
     description?: true;
     imagelink?: true;
+    category?: true;
     price?: true;
+    rating?: true;
     createdAt?: true;
     _all?: true;
 };
@@ -152,10 +168,12 @@ export type CourseGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalA
 };
 export type CourseGroupByOutputType = {
     id: string;
-    name: string;
+    title: string;
     description: string;
     imagelink: string;
+    category: string;
     price: number;
+    rating: number;
     createdAt: Date;
     _count: CourseCountAggregateOutputType | null;
     _avg: CourseAvgAggregateOutputType | null;
@@ -171,19 +189,23 @@ export type CourseWhereInput = {
     OR?: Prisma.CourseWhereInput[];
     NOT?: Prisma.CourseWhereInput | Prisma.CourseWhereInput[];
     id?: Prisma.StringFilter<"Course"> | string;
-    name?: Prisma.StringFilter<"Course"> | string;
+    title?: Prisma.StringFilter<"Course"> | string;
     description?: Prisma.StringFilter<"Course"> | string;
     imagelink?: Prisma.StringFilter<"Course"> | string;
+    category?: Prisma.StringFilter<"Course"> | string;
     price?: Prisma.IntFilter<"Course"> | number;
+    rating?: Prisma.FloatFilter<"Course"> | number;
     createdAt?: Prisma.DateTimeFilter<"Course"> | Date | string;
     purchases?: Prisma.PurchaseListRelationFilter;
 };
 export type CourseOrderByWithRelationInput = {
     id?: Prisma.SortOrder;
-    name?: Prisma.SortOrder;
+    title?: Prisma.SortOrder;
     description?: Prisma.SortOrder;
     imagelink?: Prisma.SortOrder;
+    category?: Prisma.SortOrder;
     price?: Prisma.SortOrder;
+    rating?: Prisma.SortOrder;
     createdAt?: Prisma.SortOrder;
     purchases?: Prisma.PurchaseOrderByRelationAggregateInput;
 };
@@ -192,19 +214,23 @@ export type CourseWhereUniqueInput = Prisma.AtLeast<{
     AND?: Prisma.CourseWhereInput | Prisma.CourseWhereInput[];
     OR?: Prisma.CourseWhereInput[];
     NOT?: Prisma.CourseWhereInput | Prisma.CourseWhereInput[];
-    name?: Prisma.StringFilter<"Course"> | string;
+    title?: Prisma.StringFilter<"Course"> | string;
     description?: Prisma.StringFilter<"Course"> | string;
     imagelink?: Prisma.StringFilter<"Course"> | string;
+    category?: Prisma.StringFilter<"Course"> | string;
     price?: Prisma.IntFilter<"Course"> | number;
+    rating?: Prisma.FloatFilter<"Course"> | number;
     createdAt?: Prisma.DateTimeFilter<"Course"> | Date | string;
     purchases?: Prisma.PurchaseListRelationFilter;
 }, "id">;
 export type CourseOrderByWithAggregationInput = {
     id?: Prisma.SortOrder;
-    name?: Prisma.SortOrder;
+    title?: Prisma.SortOrder;
     description?: Prisma.SortOrder;
     imagelink?: Prisma.SortOrder;
+    category?: Prisma.SortOrder;
     price?: Prisma.SortOrder;
+    rating?: Prisma.SortOrder;
     createdAt?: Prisma.SortOrder;
     _count?: Prisma.CourseCountOrderByAggregateInput;
     _avg?: Prisma.CourseAvgOrderByAggregateInput;
@@ -217,107 +243,138 @@ export type CourseScalarWhereWithAggregatesInput = {
     OR?: Prisma.CourseScalarWhereWithAggregatesInput[];
     NOT?: Prisma.CourseScalarWhereWithAggregatesInput | Prisma.CourseScalarWhereWithAggregatesInput[];
     id?: Prisma.StringWithAggregatesFilter<"Course"> | string;
-    name?: Prisma.StringWithAggregatesFilter<"Course"> | string;
+    title?: Prisma.StringWithAggregatesFilter<"Course"> | string;
     description?: Prisma.StringWithAggregatesFilter<"Course"> | string;
     imagelink?: Prisma.StringWithAggregatesFilter<"Course"> | string;
+    category?: Prisma.StringWithAggregatesFilter<"Course"> | string;
     price?: Prisma.IntWithAggregatesFilter<"Course"> | number;
+    rating?: Prisma.FloatWithAggregatesFilter<"Course"> | number;
     createdAt?: Prisma.DateTimeWithAggregatesFilter<"Course"> | Date | string;
 };
 export type CourseCreateInput = {
     id?: string;
-    name: string;
+    title: string;
     description: string;
     imagelink: string;
+    category: string;
     price: number;
+    rating: number;
     createdAt?: Date | string;
     purchases?: Prisma.PurchaseCreateNestedManyWithoutCourseInput;
 };
 export type CourseUncheckedCreateInput = {
     id?: string;
-    name: string;
+    title: string;
     description: string;
     imagelink: string;
+    category: string;
     price: number;
+    rating: number;
     createdAt?: Date | string;
     purchases?: Prisma.PurchaseUncheckedCreateNestedManyWithoutCourseInput;
 };
 export type CourseUpdateInput = {
     id?: Prisma.StringFieldUpdateOperationsInput | string;
-    name?: Prisma.StringFieldUpdateOperationsInput | string;
+    title?: Prisma.StringFieldUpdateOperationsInput | string;
     description?: Prisma.StringFieldUpdateOperationsInput | string;
     imagelink?: Prisma.StringFieldUpdateOperationsInput | string;
+    category?: Prisma.StringFieldUpdateOperationsInput | string;
     price?: Prisma.IntFieldUpdateOperationsInput | number;
+    rating?: Prisma.FloatFieldUpdateOperationsInput | number;
     createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     purchases?: Prisma.PurchaseUpdateManyWithoutCourseNestedInput;
 };
 export type CourseUncheckedUpdateInput = {
     id?: Prisma.StringFieldUpdateOperationsInput | string;
-    name?: Prisma.StringFieldUpdateOperationsInput | string;
+    title?: Prisma.StringFieldUpdateOperationsInput | string;
     description?: Prisma.StringFieldUpdateOperationsInput | string;
     imagelink?: Prisma.StringFieldUpdateOperationsInput | string;
+    category?: Prisma.StringFieldUpdateOperationsInput | string;
     price?: Prisma.IntFieldUpdateOperationsInput | number;
+    rating?: Prisma.FloatFieldUpdateOperationsInput | number;
     createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     purchases?: Prisma.PurchaseUncheckedUpdateManyWithoutCourseNestedInput;
 };
 export type CourseCreateManyInput = {
     id?: string;
-    name: string;
+    title: string;
     description: string;
     imagelink: string;
+    category: string;
     price: number;
+    rating: number;
     createdAt?: Date | string;
 };
 export type CourseUpdateManyMutationInput = {
     id?: Prisma.StringFieldUpdateOperationsInput | string;
-    name?: Prisma.StringFieldUpdateOperationsInput | string;
+    title?: Prisma.StringFieldUpdateOperationsInput | string;
     description?: Prisma.StringFieldUpdateOperationsInput | string;
     imagelink?: Prisma.StringFieldUpdateOperationsInput | string;
+    category?: Prisma.StringFieldUpdateOperationsInput | string;
     price?: Prisma.IntFieldUpdateOperationsInput | number;
+    rating?: Prisma.FloatFieldUpdateOperationsInput | number;
     createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
 };
 export type CourseUncheckedUpdateManyInput = {
     id?: Prisma.StringFieldUpdateOperationsInput | string;
-    name?: Prisma.StringFieldUpdateOperationsInput | string;
+    title?: Prisma.StringFieldUpdateOperationsInput | string;
     description?: Prisma.StringFieldUpdateOperationsInput | string;
     imagelink?: Prisma.StringFieldUpdateOperationsInput | string;
+    category?: Prisma.StringFieldUpdateOperationsInput | string;
     price?: Prisma.IntFieldUpdateOperationsInput | number;
+    rating?: Prisma.FloatFieldUpdateOperationsInput | number;
     createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
 };
 export type CourseCountOrderByAggregateInput = {
     id?: Prisma.SortOrder;
-    name?: Prisma.SortOrder;
+    title?: Prisma.SortOrder;
     description?: Prisma.SortOrder;
     imagelink?: Prisma.SortOrder;
+    category?: Prisma.SortOrder;
     price?: Prisma.SortOrder;
+    rating?: Prisma.SortOrder;
     createdAt?: Prisma.SortOrder;
 };
 export type CourseAvgOrderByAggregateInput = {
     price?: Prisma.SortOrder;
+    rating?: Prisma.SortOrder;
 };
 export type CourseMaxOrderByAggregateInput = {
     id?: Prisma.SortOrder;
-    name?: Prisma.SortOrder;
+    title?: Prisma.SortOrder;
     description?: Prisma.SortOrder;
     imagelink?: Prisma.SortOrder;
+    category?: Prisma.SortOrder;
     price?: Prisma.SortOrder;
+    rating?: Prisma.SortOrder;
     createdAt?: Prisma.SortOrder;
 };
 export type CourseMinOrderByAggregateInput = {
     id?: Prisma.SortOrder;
-    name?: Prisma.SortOrder;
+    title?: Prisma.SortOrder;
     description?: Prisma.SortOrder;
     imagelink?: Prisma.SortOrder;
+    category?: Prisma.SortOrder;
     price?: Prisma.SortOrder;
+    rating?: Prisma.SortOrder;
     createdAt?: Prisma.SortOrder;
 };
 export type CourseSumOrderByAggregateInput = {
     price?: Prisma.SortOrder;
+    rating?: Prisma.SortOrder;
 };
 export type CourseScalarRelationFilter = {
     is?: Prisma.CourseWhereInput;
     isNot?: Prisma.CourseWhereInput;
 };
 export type IntFieldUpdateOperationsInput = {
+    set?: number;
+    increment?: number;
+    decrement?: number;
+    multiply?: number;
+    divide?: number;
+};
+export type FloatFieldUpdateOperationsInput = {
     set?: number;
     increment?: number;
     decrement?: number;
@@ -338,18 +395,22 @@ export type CourseUpdateOneRequiredWithoutPurchasesNestedInput = {
 };
 export type CourseCreateWithoutPurchasesInput = {
     id?: string;
-    name: string;
+    title: string;
     description: string;
     imagelink: string;
+    category: string;
     price: number;
+    rating: number;
     createdAt?: Date | string;
 };
 export type CourseUncheckedCreateWithoutPurchasesInput = {
     id?: string;
-    name: string;
+    title: string;
     description: string;
     imagelink: string;
+    category: string;
     price: number;
+    rating: number;
     createdAt?: Date | string;
 };
 export type CourseCreateOrConnectWithoutPurchasesInput = {
@@ -367,18 +428,22 @@ export type CourseUpdateToOneWithWhereWithoutPurchasesInput = {
 };
 export type CourseUpdateWithoutPurchasesInput = {
     id?: Prisma.StringFieldUpdateOperationsInput | string;
-    name?: Prisma.StringFieldUpdateOperationsInput | string;
+    title?: Prisma.StringFieldUpdateOperationsInput | string;
     description?: Prisma.StringFieldUpdateOperationsInput | string;
     imagelink?: Prisma.StringFieldUpdateOperationsInput | string;
+    category?: Prisma.StringFieldUpdateOperationsInput | string;
     price?: Prisma.IntFieldUpdateOperationsInput | number;
+    rating?: Prisma.FloatFieldUpdateOperationsInput | number;
     createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
 };
 export type CourseUncheckedUpdateWithoutPurchasesInput = {
     id?: Prisma.StringFieldUpdateOperationsInput | string;
-    name?: Prisma.StringFieldUpdateOperationsInput | string;
+    title?: Prisma.StringFieldUpdateOperationsInput | string;
     description?: Prisma.StringFieldUpdateOperationsInput | string;
     imagelink?: Prisma.StringFieldUpdateOperationsInput | string;
+    category?: Prisma.StringFieldUpdateOperationsInput | string;
     price?: Prisma.IntFieldUpdateOperationsInput | number;
+    rating?: Prisma.FloatFieldUpdateOperationsInput | number;
     createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
 };
 /**
@@ -407,39 +472,47 @@ export type CourseCountOutputTypeCountPurchasesArgs<ExtArgs extends runtime.Type
 };
 export type CourseSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
     id?: boolean;
-    name?: boolean;
+    title?: boolean;
     description?: boolean;
     imagelink?: boolean;
+    category?: boolean;
     price?: boolean;
+    rating?: boolean;
     createdAt?: boolean;
     purchases?: boolean | Prisma.Course$purchasesArgs<ExtArgs>;
     _count?: boolean | Prisma.CourseCountOutputTypeDefaultArgs<ExtArgs>;
 }, ExtArgs["result"]["course"]>;
 export type CourseSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
     id?: boolean;
-    name?: boolean;
+    title?: boolean;
     description?: boolean;
     imagelink?: boolean;
+    category?: boolean;
     price?: boolean;
+    rating?: boolean;
     createdAt?: boolean;
 }, ExtArgs["result"]["course"]>;
 export type CourseSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
     id?: boolean;
-    name?: boolean;
+    title?: boolean;
     description?: boolean;
     imagelink?: boolean;
+    category?: boolean;
     price?: boolean;
+    rating?: boolean;
     createdAt?: boolean;
 }, ExtArgs["result"]["course"]>;
 export type CourseSelectScalar = {
     id?: boolean;
-    name?: boolean;
+    title?: boolean;
     description?: boolean;
     imagelink?: boolean;
+    category?: boolean;
     price?: boolean;
+    rating?: boolean;
     createdAt?: boolean;
 };
-export type CourseOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "description" | "imagelink" | "price" | "createdAt", ExtArgs["result"]["course"]>;
+export type CourseOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "description" | "imagelink" | "category" | "price" | "rating" | "createdAt", ExtArgs["result"]["course"]>;
 export type CourseInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
     purchases?: boolean | Prisma.Course$purchasesArgs<ExtArgs>;
     _count?: boolean | Prisma.CourseCountOutputTypeDefaultArgs<ExtArgs>;
@@ -453,10 +526,12 @@ export type $CoursePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     };
     scalars: runtime.Types.Extensions.GetPayloadResult<{
         id: string;
-        name: string;
+        title: string;
         description: string;
         imagelink: string;
+        category: string;
         price: number;
+        rating: number;
         createdAt: Date;
     }, ExtArgs["result"]["course"]>;
     composites: {};
@@ -814,10 +889,12 @@ export interface Prisma__CourseClient<T, Null = never, ExtArgs extends runtime.T
  */
 export interface CourseFieldRefs {
     readonly id: Prisma.FieldRef<"Course", 'String'>;
-    readonly name: Prisma.FieldRef<"Course", 'String'>;
+    readonly title: Prisma.FieldRef<"Course", 'String'>;
     readonly description: Prisma.FieldRef<"Course", 'String'>;
     readonly imagelink: Prisma.FieldRef<"Course", 'String'>;
+    readonly category: Prisma.FieldRef<"Course", 'String'>;
     readonly price: Prisma.FieldRef<"Course", 'Int'>;
+    readonly rating: Prisma.FieldRef<"Course", 'Float'>;
     readonly createdAt: Prisma.FieldRef<"Course", 'DateTime'>;
 }
 /**
